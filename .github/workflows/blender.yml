@@ -1,0 +1,42 @@
+name: Blender compatibility
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Blender ${{ matrix.version }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        version: ['2.93.18', '3.0.1', '3.1.2', '3.2.2', '3.3.21', '3.4.1', '3.5.1', '3.6.23', '4.0.2', '4.1.1', '4.2.23', '4.3.2', '4.4.3', '4.5.18', '5.0.1', '5.1.2', '5.2.6']
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Download and verify Blender
+        shell: bash
+        env:
+          VERSION: ${{ matrix.version }}
+        run: |
+          set -euo pipefail
+          file="blender-$VERSION-linux-x64.tar.xz"
+          series="${VERSION%.*}"
+          url="https://download.blender.org/release/Blender$series/$file"
+          curl --fail --location --silent --show-error --retry 3 --max-time 240 "$url" -o "$file"
+          grep -F "  $file" tests/blender.sha256 | sha256sum --strict -c -
+          mkdir -p "$RUNNER_TEMP/blender"
+          tar -xf "$file" -C "$RUNNER_TEMP/blender" --strip-components=1
+      - name: Test cache playback, reconstruction, materials and rendering
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/package.py
+          for test in smoke test_camera test_gpu_prefs test_materials; do
+            "$RUNNER_TEMP/blender/blender" -b --factory-startup --disable-autoexec --python-exit-code 1 --python "tests/$test.py"
+          done
