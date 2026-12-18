@@ -6,11 +6,13 @@
 
 AquaWeft 是一款 Blender 流体后处理插件。导入粒子与网格序列后，可以拖动时间轴查看运动，使用几何节点重建液面，在独立摄影棚中渲染。无需额外安装 Python 包。
 
-[**下载插件 ZIP**](https://github.com/LeechTheRR/AquaWeft/releases/download/v1.1.0/AquaWeft-1.1.0.zip)　·　[**下载「金珠涟漪」示例**](https://github.com/LeechTheRR/AquaWeft/releases/download/demo-2/AquaWeft-Demo.zip)　·　[5 秒预览 MP4](https://github.com/LeechTheRR/AquaWeft/releases/download/demo-2/Gilded-Ripples.mp4)　·　[**中文指南**](使用指南.md)　·　[Releases](https://github.com/LeechTheRR/AquaWeft/releases)
+[**下载插件 ZIP**](https://github.com/LeechTheRR/AquaWeft/releases/download/v1.1.0/AquaWeft-1.1.0.zip)　·　[**下载「溃坝冲击」示例**](https://github.com/LeechTheRR/AquaWeft/releases/download/demo-3/AquaWeft-Demo.zip)　·　[6 秒预览 MP4](https://github.com/LeechTheRR/AquaWeft/releases/download/demo-3/Dam-Break.mp4)　·　[**中文指南**](使用指南.md)　·　[Releases](https://github.com/LeechTheRR/AquaWeft/releases)
 
-![金色浮球回升，环绕球体的蓝色水波在灯光下展开。AquaWeft 与 Cycles 第 48 帧实渲](AquaWeft_Cycles.png)
+![溃坝水流冲上右壁，形成向左回卷的水幕。AquaWeft 与 Cycles 第 88 帧实渲](AquaWeft_Cycles.png)
 
-**金珠涟漪 · Gilded Ripples**　金色浮球落入浅水，触底后回浮。水和球来自同一次 WanPhys 流固耦合仿真。每帧 51,840 个水粒子，按 120 Hz 采集，24 fps 逐帧慢放。AquaWeft 在 Blender 中同步球体网格、重建液面。[旧版双水滴示例](https://github.com/LeechTheRR/AquaWeft/releases/download/v1.1.0/AquaWeft-Demo.zip) 仍可下载。
+**溃坝冲击 · Dam Break**　左侧水柱在重力下坍塌，绕开金色方柱，撞上右壁后回卷。AquaWeft 逐帧重建 WanPhys 求解器导出的 52,020 个粒子。144 帧按 120 Hz 采集，以 24 fps 慢放。
+
+早期示例仍可下载　[金珠涟漪](https://github.com/LeechTheRR/AquaWeft/releases/download/demo-2/AquaWeft-Demo.zip)　·　[旧版双水滴示例](https://github.com/LeechTheRR/AquaWeft/releases/download/v1.1.0/AquaWeft-Demo.zip)
 
 ## 从空工程开始
 
@@ -19,7 +21,7 @@ AquaWeft 是一款 Blender 流体后处理插件。导入粒子与网格序列�
 3. 在 3D 视图按 **N**，进入 **AquaWeft**，勾选 **导入后直接创建摄影棚**。选择清单、序列中的一帧或目录。
 4. 拖动时间轴，按 **F12** 渲染。新摄影棚默认使用 50 mm 透视相机、1920 × 1080、Cycles GPU 计算。没有可用显卡时回退到 CPU。
 
-**试用示例**　完整解压 `AquaWeft-Demo.zip`，保留 `data` 目录。Blender 2.93 打开 `AquaWeft_293.blend`，3.0 及以上打开 `AquaWeft_Demo.blend`。在场景 **02 · 金珠涟漪** 按 **F12** 渲染第 48 帧，切换到 **01 · 粒子与浮球** 查看原始粒子。若从空工程导入 `Demo/data/manifest.json`，请同时勾选 **包含同组网格**。定制镜头、材质和灯光保存在工程中。
+**试用示例**　完整解压 `AquaWeft-Demo.zip`，保留 `data` 目录。Blender 2.93 打开 `AquaWeft_293.blend`，3.0 及以上打开 `AquaWeft_Demo.blend`。在场景 **02 · 溃坝冲击** 按 **F12** 渲染第 88 帧，切换到 **01 · 粒子与挡水柱** 查看原始粒子。若从空工程导入 `Demo/data/manifest.json`，请同时勾选 **包含同组网格**。定制镜头、材质和灯光保存在工程中。
 
 ## 功能与兼容性
 
@@ -48,7 +50,7 @@ AquaWeft 是一款 Blender 流体后处理插件。导入粒子与网格序列�
 
 Install the **add-on ZIP** from Releases in **Preferences → Add-ons → Install / Install from Disk**. Enable AquaWeft. In the 3D Viewport press **N → AquaWeft**. The panel is in Chinese. Select **导入后直接创建摄影棚** to create a studio on import, then choose **清单 / 文件** for a manifest or sequence frame. Press **F12** to render.
 
-Extract the demo separately and keep its `data` directory beside the projects. Use `AquaWeft_293.blend` with Blender 2.93 and `AquaWeft_Demo.blend` with Blender 3.0 or newer. In **Gilded Ripples**, a gold-finished float enters shallow water and rises again. Open scene 02 at frame 48 for the studio shot or switch to scene 01 to inspect the particles. The 120 samples are played at one fifth speed. [Watch the Cycles preview (MP4)](https://github.com/LeechTheRR/AquaWeft/releases/download/demo-2/Gilded-Ripples.mp4).
+Extract the demo separately and keep its `data` directory beside the projects. Use `AquaWeft_293.blend` with Blender 2.93 and `AquaWeft_Demo.blend` with Blender 3.0 or newer. In **Dam Break**, a water column collapses, splits around a stationary block and surges back from the far wall. Open scene 02 at frame 88 for the studio shot or switch to scene 01 to inspect the particles. The 144 solver samples play at one fifth speed. [Watch the Cycles preview (MP4)](https://github.com/LeechTheRR/AquaWeft/releases/download/demo-3/Dam-Break.mp4).
 
 ## Build and test
 
